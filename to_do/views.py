@@ -1,30 +1,32 @@
 from django.shortcuts import render,redirect,get_object_or_404
 from to_do.models import Task
+from .forms import TaskForm
 
 # Create your views here.
 
 def task_list(request):
     #Create
     if request.method == "POST":
-        name = request.POST.get('name')
-        if name:
-            Task.objects.create(name=name)
-        return redirect('task_list')
+        form = TaskForm(request.POST)
+        if form.is_valid():
+            form.save()
+
+            return redirect('task_list')
+    
     tasks = Task.objects.all().order_by('-created_at')
-    context = {'tasks': tasks}
+    form = TaskForm()
+    context = {'tasks':tasks , 'form': form}
 
     return render(request,'to_do.html',context)
 
 def edit_task(request,pk):
     task = get_object_or_404(Task,id = pk)
 
-    if request.method == "POST":
-        new_name = request.POST.get('name')
-        if new_name:
-            task.name = new_name
-            task.save()
+    form = TaskForm(request.POST or None,instance=task)
+    if form.is_valid():
+        form.save()
         return redirect('task_list')
-    return render(request, 'edit_task.html', {'task': task})
+    return render(request, 'edit_task.html', {'form': form})
 
 
 def delete_task(request,pk):
