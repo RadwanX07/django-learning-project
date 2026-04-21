@@ -1,0 +1,37 @@
+<table style="border: 2px solid black;">
+    <tr>
+        <th style="border: 1px solid black;">No</th>
+        <th style="border: 1px solid black;">Complete</th>
+        <th style="border: 1px solid black;">Task Name</th>
+        <th style="border: 1px solid black;">Status</th>
+        <th style="border: 1px solid black;">Actions</th>
+    </tr>
+
+    {% for task in tasks %}
+
+        <tr class="{% if forloop.first %}top-priority{% endif %}">
+            <td style="border: 1px solid black;">{{ forloop.counter }}</td>
+            <td style="border: 1px solid black;">
+               <form action="{% url 'toggle_task' task.id %}" method = "POST">
+                {% csrf_token %}
+                <input type="checkbox" onchange ="this.form.submit()"
+                {% if task.is_completed%}checked{% endif %}>
+               </form>
+            </td>
+
+            <td style="border: 1px solid black; {% if task.is_completed %} text-decoration: line-through; Done {% else %} Pending {% endif %}">
+                {{ task.name }}
+            </td>
+
+            <td style="border: 1px solid black; ">
+                {% if task.is_completed %} Done {% else %} Pending {% endif %}
+            </td>
+
+            <td style="border: 1px solid black"; text-align: center;>
+                <a href="{% url 'edit_task' task.id %}" style="margin-right: 5px;">Edit</a>
+                <a href="{% url 'delete_task' task.id %}" style="color: red;">Delete</a>
+            </td>
+        </tr>
+
+    {% endfor %}
+</table>

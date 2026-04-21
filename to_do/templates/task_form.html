@@ -1,0 +1,9 @@
+<div style="background-color: #f4f4f4; padding: 10px; border-radius: 5px;">
+    <h3>Add a New Task</h3>
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="name" placeholder="Enter task name..." required>
+        <button type="submit">Save Task</button>
+    </form>
+</div>
+

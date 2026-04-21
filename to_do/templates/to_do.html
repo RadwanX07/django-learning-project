@@ -1,0 +1,27 @@
+{% include 'task_form.html' %}
+<hr>
+{% include 'show_task.html' %}
+
+
+{% comment %} 
+<ul>
+    {% for task in tasks %}
+
+    <li>
+        <strong>{{ task.name }}<strong>
+        <span>| Created: {{ task.created_at|date:"M d, Y" }} at {{ task.created_at|time:"H:i" }}</span>
+        
+        <p>
+            Status:
+            {% if task.is_completed%}
+                <span style="color: green;">✔ Completed</span>
+            {% else %}
+                <span style="color: orange;">⏳ Not Completed</span>
+            {% endif %}
+        </p>
+
+        <hr>
+    </li>
+    {% endfor %}
+</ul> {% endcomment %}
+
