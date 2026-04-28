@@ -1,0 +1,12 @@
+<h1>This is home page</h1>
+
+
+{% if user.is_authenticated %}
+    {{user}}
+    <form action="{% url 'sign_out' %}" method="POST">
+        {% csrf_token %}
+        <button type="submit">Log out</button>
+    </form>
+{% else %}
+     Anonymus
+{%endif%}

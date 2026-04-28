@@ -1,0 +1,29 @@
+<p>SIGN UP</p>
+
+
+<div>
+    {% if form.non_field_errors %}
+        {% for error in form.non_field_errors%}
+            {{error}}
+        {%endfor%}
+    {%endif%}
+
+    <form method = "POST">
+    {% csrf_token %}
+    {% for field in form %}
+        <p>
+             <label for="{{ field.id_for_label }}"> {{field.label}} </label>
+             {{field}}
+
+             {% if field.errors%}
+                <ul>
+                    {% for error in field.errors%}
+                        <li>{{errors}}</li>
+                    {%endfor%}
+                </ul>
+            {%endif%}
+        </p>
+    {%endfor%}
+    <button type="submit">Sign Up</button>
+</form>
+</div>
